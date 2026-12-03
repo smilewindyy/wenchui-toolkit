@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>文萃图文工具箱</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">文</div>
+    <div class="header-text">
+      <div class="brand">文萃图文工具箱</div>
+      <div class="brand-sub">网页 / 公众号文章 · 本地免费处理</div>
+    </div>
+  </header>
+
+  <section class="account">
+    <div class="avatar">萃</div>
+    <div class="account-info">
+      <div class="account-name">本地免费版</div>
+      <div class="account-desc">无需登录 · 不上传文章</div>
+    </div>
+    <span class="badge" id="pageBadge">尚未识别</span>
+  </section>
+
+  <div class="section-title">文章工具</div>
+  <div class="count-pill" id="countPill">已采集 0 篇</div>
+
+  <main class="grid" id="toolGrid">
+    <button class="tool" data-action="collect" title="提取当前页面标题、正文与图片并存入本地采集库">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9 12h7M9 16h7"/></svg>
+      <span>正文采集</span>
+    </button>
+    <button class="tool" data-action="merge" title="勾选多篇采集文章，自动合并成一篇带目录的长文">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10v16H5zM8 8h5M8 12h5M8 16h3M17 8h3M17 12h3M18.5 9.5v5"/></svg>
+      <span>多文合稿</span>
+    </button>
+    <button class="tool" data-action="long" title="把当前文章排版成一张可下载的长图 PNG">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M5 17l4-4 3 3 3-4 4 5"/></svg>
+      <span>长图生成</span>
+    </button>
+
+    <button class="tool" data-action="style" title="读取正文所用的字体、字号、行高与配色，并复制到剪贴板">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg>
+      <span>样式提取</span>
+    </button>
+    <button class="tool" data-action="cover" title="提取文章封面图（优先 og:image），可预览和下载">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>
+      <span>封面提取</span>
+    </button>
+    <button class="tool" data-action="segment" title="把当前文章切成多张适合手机阅读的图片，打包 ZIP 下载">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 6v14h13"/><path d="M9 9h8M9 13h5"/></svg>
+      <span>分段长图</span>
+    </button>
+
+    <button class="tool" data-action="word" title="导出带标题层级与图片的 .docx 文件">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/><path d="M9 11l1.5 6 1.5-4 1.5 4L15 11"/></svg>
+      <span>Word 导出</span>
+    </button>
+    <button class="tool" data-action="pdf" title="打开打印预览页，用浏览器另存为 PDF">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/><path d="M9 12h6M9 15h6M9 18h3"/></svg>
+      <span>PDF 导出</span>
+    </button>
+    <button class="tool" data-action="settings" title="导出偏好">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 6.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 17.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      <span>偏好设置</span>
+    </button>
+  </main>
+
+  <section class="status" id="status">
+    <div class="status-line"><span class="dot" id="statusDot"></span><span id="statusText">正在读取当前页面…</span></div>
+    <div class="status-title" id="statusTitle">—</div>
+  </section>
+
+  <section class="settings" id="settingsPanel" hidden>
+    <label>长图宽度
+      <select id="imageWidth">
+        <option value="750">750 px（公众号常用）</option>
+        <option value="1000">1000 px（高清）</option>
+        <option value="600">600 px（省空间）</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="includeImages" checked> 导出时包含正文图片</label>
+    <div class="settings-foot"><button id="saveSettings" class="primary">保存偏好</button></div>
+  </section>
+
+  <footer class="footer">
+    所有处理均在本机浏览器完成 · 不会上传文章内容<br>
+    与壹伴及其他平台无关联 · <a href="../docs/privacy.html" target="_blank">隐私政策</a> · <a href="../docs/disclaimer.html" target="_blank">免责声明</a>
+  </footer>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../lib/client.js"></script>
+  <script src="../lib/zip.js"></script>
+  <script src="../lib/docx.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

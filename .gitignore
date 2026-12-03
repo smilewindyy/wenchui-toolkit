@@ -1,0 +1,18 @@
+# 校验与打包的临时产物
+tools/.tmp/
+*.docx.bak
+
+# 打包时被占用产生的备份
+release/*.bak
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# 调试日志
+*.log
+npm-debug.log*

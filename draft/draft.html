@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>文萃图文工具箱 · 合成长文</title>
+  <link rel="stylesheet" href="draft.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="logo">文</span>
+      <div>
+        <div class="topbar-title">多文合稿 · 长文工作台</div>
+        <div class="topbar-sub">勾选采集文章 → 自动合并 → 编辑 → 导出</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button data-action="save">保存草稿</button>
+      <button data-action="copy">复制纯文本</button>
+      <button data-action="word">导出 Word</button>
+      <button data-action="pdf">导出 PDF</button>
+      <button data-action="long">长图生成</button>
+      <button data-action="segment">分段长图</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="library">
+      <div class="library-head">
+        <strong>本地采集库</strong>
+        <span id="libCount">0 篇</span>
+      </div>
+      <div class="library-tools">
+        <button id="selectAll">全选</button>
+        <button id="mergeBtn" class="primary">多文合稿</button>
+        <button id="clearBtn">清空</button>
+      </div>
+      <div id="articleList" class="article-list"></div>
+    </aside>
+
+    <main class="editor-area">
+      <input id="draftTitle" class="draft-title" placeholder="长文标题">
+      <div id="editor" class="editor" contenteditable="true" spellcheck="false"></div>
+      <div class="editor-foot">
+        <span id="wordCount">0 字</span>
+        <span>提示：可直接修改标题、段落与标题层级；图片来自采集时的本地缓存</span>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-disclaimer">本地处理 · 与壹伴及其他平台无关联 · <a href="../docs/privacy.html" target="_blank">隐私政策</a> · <a href="../docs/disclaimer.html" target="_blank">免责声明</a></footer>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../lib/client.js"></script>
+  <script src="../lib/zip.js"></script>
+  <script src="../lib/docx.js"></script>
+  <script src="../lib/render.js"></script>
+  <script src="draft.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · 文萃图文工具箱</title>
+  <style>
+    :root { --accent: #4f46e5; --ink: #1f2430; --muted: #6b7280; --line: #e6e8ee; --bg: #ffffff; --soft: #f7f8ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.8 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 72px; }
+    .badge { display: inline-block; background: var(--soft); color: var(--accent); border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; }
+    h1 { font-size: 28px; margin: 14px 0 6px; }
+    h2 { font-size: 18px; margin: 34px 0 10px; padding-left: 11px; border-left: 4px solid var(--accent); }
+    p, li { color: #374151; }
+    .lead { background: var(--soft); border: 1px solid #dde3ff; border-radius: 10px; padding: 16px 18px; margin: 18px 0; }
+    .date { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--ink); }
+    code { background: #f3f4f6; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+    a { color: var(--accent); }
+    .foot { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">文萃图文工具箱</span>
+    <h1>隐私政策</h1>
+    <div class="date">生效日期：2026 年 11 月 27 日</div>
+
+    <div class="lead">
+      <strong>一句话总结：</strong>本工具完全在你的浏览器本地运行。我们不收集、不存储、不上传你的任何个人数据或文章内容，也没有任何后端服务器。你采集的文章、图片和草稿只保存在你自己的浏览器里。
+    </div>
+
+    <h2>1. 我们收集哪些数据</h2>
+    <p>不收集任何个人身份信息，不需要注册或登录，不接入任何统计、广告或分析 SDK。文章内容、图片、草稿与偏好设置均仅存放在本机浏览器的 <code>chrome.storage.local</code> 中；删除扩展或清除扩展数据即可全部移除。</p>
+
+    <h2>2. 权限使用说明</h2>
+    <table>
+      <thead><tr><th>权限</th><th>用途</th><th>是否外传数据</th></tr></thead>
+      <tbody>
+        <tr><td><code>activeTab</code></td><td>仅当你点击插件图标时，读取你当前主动打开的页面可见内容</td><td>否</td></tr>
+        <tr><td><code>scripting</code></td><td>向当前页面注入内容脚本以提取标题、正文与图片</td><td>否</td></tr>
+        <tr><td><code>storage</code></td><td>在本机保存采集库、草稿与导出偏好</td><td>否</td></tr>
+        <tr><td><code>tabs</code></td><td>打开本地的导出预览页与长文工作台</td><td>否</td></tr>
+        <tr><td><code>downloads</code></td><td>把你主动导出的 PNG / ZIP / Word 保存到本地下载目录</td><td>否</td></tr>
+        <tr><td><code>&lt;all_urls&gt;</code></td><td>用于在任意你主动访问的网页上提供上述功能；并非后台批量抓取，扩展没有自动遍历网站的行为</td><td>否</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. 图片处理</h2>
+    <p>为把原文图片嵌入导出文件，扩展会从图片所在的原始站点地址读取图片数据并转为本地可用的格式。首次请求不携带浏览器 Cookie；个别站点需要鉴权时，失败后可能会用该站点的现有 Cookie 重试一次，以读取你本就有权查看的图片。图片数据只用于本地排版，不会上传到我们或任何第三方服务器。若站点拒绝读取，导出页会显示图片链接占位，不影响其余内容。</p>
+
+    <h2>4. 第三方服务</h2>
+    <p>无。本工具不含外部接口、云存储、账号体系或付费服务调用。导出的 PDF 由你本机浏览器的打印功能生成。</p>
+
+    <h2>5. 儿童隐私</h2>
+    <p>本工具面向一般用户，不面向 13 岁以下儿童，也不会有意收集儿童信息。</p>
+
+    <h2>6. 政策变更</h2>
+    <p>若未来更新本政策，我们会在扩展商店页面和本页同步标注新的生效日期。数据本地化的原则不会改变。</p>
+
+    <h2>7. 联系我们</h2>
+    <p>对本政策有疑问，可通过扩展商店页面的开发者联系方式反馈（上线前请将此处替换为你的实际联系邮箱）。</p>
+
+    <div class="foot">
+      本工具与壹伴及其他微信公众号平台无关联、无授权、无背书关系。详见 <a href="disclaimer.html">免责声明</a>。
+    </div>
+  </div>
+</body>
+</html>

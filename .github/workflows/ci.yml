@@ -1,0 +1,37 @@
+name: validate-and-package
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 设置 Python（DOCX 结构校验依赖）
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 静态校验与 DOCX 结构验证
+        run: node tools/validate.js
+
+      - name: 生成商店发布包
+        run: node tools/package.js
+
+      - name: 上传发布包为 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wenchui-toolkit-zip
+          path: release/*.zip
+          if-no-files-found: error
